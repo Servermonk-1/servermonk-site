@@ -11,5 +11,14 @@ export default defineConfig({
     react(),
     tailwindcss(),
     { name: 'site-url', transformIndexHtml: { order: 'pre', handler: (html) => html.replaceAll('%SITE_URL%', siteUrl) } },
+    {
+      // Tells Google which address to read
+      name: 'search-files',
+      generateBundle() {
+        const file = (fileName, source) => this.emitFile({ type: 'asset', fileName, source })
+        file('robots.txt', `User-agent: *\nAllow: /\n${siteUrl && `Sitemap: ${siteUrl}/sitemap.xml\n`}`)
+        if (siteUrl) file('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${siteUrl}/</loc></url></urlset>\n`)
+      },
+    },
   ],
 })

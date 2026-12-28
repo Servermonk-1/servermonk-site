@@ -121,6 +121,9 @@ h3 { font-size: 1.1875rem; font-weight: 500; line-height: 1.35; letter-spacing: 
 .offer li + li { margin-top: 6px; }
 .offer li::marker { color: var(--good); }
 .offer .btn { margin-top: auto; justify-content: center; }
+.steps { display: grid; gap: 14px; margin: 16px 0 36px; counter-reset: step; }
+.steps li { display: flex; gap: 14px; counter-increment: step; }
+.steps li::before { content: counter(step); flex: none; display: grid; place-content: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); font-size: .9375rem; font-weight: 500; }
 .singles { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }
 
 .group { margin-bottom: 18px; color: var(--color-soft); }
@@ -148,6 +151,14 @@ h3 { font-size: 1.1875rem; font-weight: 500; line-height: 1.35; letter-spacing: 
 .post footer b { font-weight: 500; color: var(--color-text); }
 .post footer a { margin-left: auto; color: var(--color-text); }
 
+.reviews { display: grid; gap: 14px; }
+.review { padding: 22px; border-radius: 16px; background: var(--color-raised); }
+.review figcaption { margin-top: 12px; font-size: .9375rem; color: var(--color-soft); }
+.review b { font-weight: 500; color: var(--color-text); }
+.end { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; margin-top: 72px; font-size: .9375rem; color: var(--color-soft); }
+.end a { padding: 10px 0; }
+.end a:hover { color: var(--color-text); }
+
 .experience h3 { margin: 40px 0 4px; }
 .experience h3:first-child { margin-top: 0; }
 .experience li, .skills > div, .contact dl > div { padding: 16px 0; border-bottom: 1px solid var(--color-rule); }
@@ -158,7 +169,7 @@ h3 { font-size: 1.1875rem; font-weight: 500; line-height: 1.35; letter-spacing: 
 .contact dt { display: flex; align-items: center; gap: 10px; }
 .contact > p { font-size: 1.1875rem; max-width: 42ch; }
 .contact dl { margin-top: 28px; }
-.contact dd a { overflow-wrap: anywhere; }
+.contact dd a { overflow-wrap: anywhere; display: inline-block; }
 
 @media (max-width: 480px) {
   .actions { gap: 8px; }
@@ -184,6 +195,9 @@ h3 { font-size: 1.1875rem; font-weight: 500; line-height: 1.35; letter-spacing: 
   .articles { grid-template-columns: 1fr 1fr; gap: 44px 32px; }
   .article:first-child { grid-column: 1 / -1; }
   .article:first-child h3 { font-size: 1.5rem; }
+  .steps { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .reviews { display: block; columns: 2; column-gap: 14px; }
+  .review { break-inside: avoid; margin-bottom: 14px; }
   .posts { display: block; columns: 2; column-gap: 14px; }
   .post { break-inside: avoid; margin-bottom: 14px; }
   .experience li, .skills > div, .contact dl > div { display: grid; grid-template-columns: 180px 1fr; gap: 20px; }

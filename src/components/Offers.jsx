@@ -1,4 +1,4 @@
-import { offers, singles } from '../data/offers.js'
+import { offers, singles, steps } from '../data/offers.js'
 import { profile } from '../data/profile.js'
 import { out } from '../lib.js'
 import Icon from './Icon.jsx'
@@ -17,6 +17,8 @@ export default function Offers() {
           </article>
         ))}
       </div>
+      <h3>How it works</h3>
+      <ol className="steps">{steps.map((step) => <li key={step}>{step}</li>)}</ol>
       <h3>Just need one thing?</h3>
       <ul className="singles">
         {singles.map((item) => <li key={item}><a className="btn" href={profile.contact.x} {...out}>{item}</a></li>)}

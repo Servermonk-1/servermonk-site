@@ -22,6 +22,7 @@ export default function Intro() {
         <p className="line">{profile.line}</p>
         <div className="actions">
           <a className="btn btn-main" href={contact.x} {...out}><Icon name="X" />DM me on X</a>
+          <a className="btn" href="#offers">Work with me</a>
           <a className="btn" href={profile.resume} download>Download resume</a>
         </div>
         <nav className="links" aria-label="Contact">

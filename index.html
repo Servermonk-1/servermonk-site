@@ -13,8 +13,12 @@
         }
       } catch {}
     </script>
+    <link rel="canonical" href="%SITE_URL%/" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="%SITE_URL%/" />
     <meta property="og:title" content="servermonk" />
     <meta property="og:description" content="Web3 content creator and software engineer. Articles, videos and web apps." />
     <meta property="og:image" content="%SITE_URL%/preview.jpg?v=4" />
@@ -22,6 +26,20 @@
     <meta name="twitter:creator" content="@servermonk15" />
     <title>servermonk | Web3 content creator and software engineer</title>
     <meta name="description" content="Servermonk is Bello Idris Olamide, a Web3 content creator and software engineer in Ibadan, Nigeria. Research-driven articles, explainer videos and web apps." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Bello Idris Olamide",
+        "alternateName": "servermonk",
+        "jobTitle": "Web3 content creator and software engineer",
+        "url": "%SITE_URL%/",
+        "image": "%SITE_URL%/preview.jpg",
+        "homeLocation": { "@type": "Place", "name": "Ibadan, Nigeria" },
+        "alumniOf": "Abiola Ajimobi Technical University",
+        "sameAs": ["https://x.com/servermonk15", "https://github.com/Servermonk-1"]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

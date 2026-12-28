@@ -17,4 +17,10 @@ export const offers = [
   },
 ]
 
+export const steps = [
+  'DM me on X. Tell me about your project and what you need.',
+  'We agree what you get, the price and the date.',
+  'I make it, then send you the finished work.',
+]
+
 export const singles = ['One post', 'One article', 'One explainer video', 'A set of graphics', 'A website']
