@@ -39,6 +39,7 @@ export const posts = [
     picture: false,
   },
   {
+    hidden: true, // its video plays in the Videos section
     date: '2026-12-25',
     url: 'https://x.com/servermonk15/status/2136331484516561293',
     text: "GM guys 🌞\n\nThe year is almost over, so let's look back at what Crynux did in 2026.\n\nThey launched mainnet in June. By December, you could make videos with it right inside ChatGPT and Claude.\n\nThat's just six months. And in between, they shipped staking, a DAO, three chains, AI Services, Chat and video generation.\n\nI've been writing about @crynuxio since March, so I put it all into one 57-second video.\n\nSound on 🔊\n\nWhich one was the biggest for you?",
