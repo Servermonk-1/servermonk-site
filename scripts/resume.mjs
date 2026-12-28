@@ -26,7 +26,7 @@ h3 { font-size: 9.8pt; margin: 0 } h3 span { font-weight: 400 } p { margin: 0 0 
 <h1>${profile.name} <small>(${profile.handle})</small></h1>
 <p><b>${profile.role}</b>, Ibadan, Nigeria. ${profile.status}.</p>
 <p>${link(contact.email, profile.email)} | ${profile.phone} | ${link(contact.x)} | ${link(contact.github)}</p>
-<p>${esc(profile.line)}</p>
+<p>${esc(profile.line)} ${esc(profile.contests)}</p>
 <h2>Work</h2>${work.map(job).join('')}
 <h2>Projects</h2>${projects.map((p) => `<div class="row"><h3>${esc(p.name)}</h3><span>${link(p.live)}</span></div><p>${esc(p.text)} ${p.points[0] ? `${esc(p.points[0])} ` : ''}${esc(p.proof)}. Built with ${esc(p.tools.join(', '))}.</p>`).join('')}
 <h2>Selected articles</h2>${articles.slice(0, 4).map((a) => `<p>${link(a.url, a.title)} (${a.project})</p>`).join('')}

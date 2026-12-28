@@ -17,5 +17,5 @@ export const education = {
   course: 'Software Engineering',
   school: 'Abiola Ajimobi Technical University (Tech-U), Ibadan',
   dates: '2022 to 2026',
-  result: 'Second Class Upper, 4.45 GPA',
+  result: 'Second Class Upper, 4.45 GPA out of 5.0',
 }
