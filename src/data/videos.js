@@ -14,6 +14,18 @@ export const videos = [
     url: 'https://x.com/servermonk15/status/2115317864622149756',
   },
   {
+    file: 'share',
+    title: 'Everything has odds. Get the best ones.',
+    text: 'My video for Share, an app that finds the best price for a bet across prediction markets.',
+    url: 'https://x.com/servermonk15/status/2113508472536903895',
+  },
+  {
+    file: 'crynux-one-message',
+    title: 'One message. One network.',
+    text: 'Follow one birthday message from Lagos to a gaming PC in Tokyo and back, on Crynux.',
+    url: 'https://x.com/servermonk15/status/2113306247294312469',
+  },
+  {
     file: 'gloam',
     title: 'Private money on public chains',
     text: 'How Gloam keeps crypto payments private, including my own test.',
