@@ -11,6 +11,7 @@ export const videos = [
     file: 'crynux-explainer',
     title: "Your AI agent doesn't need Big Tech's GPUs",
     text: 'How Crynux runs AI on ordinary home computers, and how it checks that the work is honest.',
+    url: 'https://x.com/servermonk15/status/2115317864622149756',
   },
   {
     file: 'gloam',
