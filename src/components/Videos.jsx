@@ -8,21 +8,44 @@ function Clip({ file, title, text, url }) {
   const ref = useRef(null)
   const [sound, setSound] = useState(false)
 
+  // Phones get the lighter copy
+  const load = () => {
+    const small = matchMedia('(max-width: 699px)').matches ? '-small' : ''
+    if (!ref.current.src) ref.current.src = `/videos/${file}${small}.mp4`
+  }
+
   useEffect(() => {
     const video = ref.current
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData
+    let wait
     const watcher = new IntersectionObserver(([entry]) => {
       if (entry.intersectionRatio < 0.15) {
+        clearTimeout(wait)
+        if (!video.src) return
+        // Letting go of the file stops the download, so it never slows the rest of the page
         video.pause()
         video.muted = true
-      } else if (entry.intersectionRatio >= 0.5 && !calm) video.play().catch(() => {})
+        video.removeAttribute('src')
+        video.load()
+      } else if (entry.intersectionRatio >= 0.5) {
+        clearTimeout(wait)
+        // A short wait, so scrolling straight past downloads nothing
+        wait = setTimeout(() => {
+          load()
+          if (!calm) video.play().catch(() => {})
+        }, 300)
+      }
     }, { threshold: [0, 0.15, 0.5] })
     watcher.observe(video)
-    return () => watcher.disconnect()
+    return () => {
+      clearTimeout(wait)
+      watcher.disconnect()
+    }
   }, [])
 
   const playWithSound = () => {
     const video = ref.current
+    load()
     video.currentTime = 0
     video.muted = false
     video.play().catch(() => {})
@@ -38,7 +61,7 @@ function Clip({ file, title, text, url }) {
   return (
     <article className="clip">
       <div className="screen">
-        <video ref={ref} src={`/videos/${file}.mp4`} poster={`/videos/${file}.webp`} width="1280" height="720"
+        <video ref={ref} poster={`/videos/${file}.webp`} width="1280" height="720"
           muted loop playsInline controls preload="none" aria-label={title} onVolumeChange={onVolumeChange} />
         {!sound && <button type="button" onClick={playWithSound} aria-label={`Play ${title} with sound`}>Sound on</button>}
       </div>

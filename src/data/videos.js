@@ -1,4 +1,4 @@
-// Best first. Files live in public/videos: name.mp4 (720p) and name.webp (its cover).
+// Best first. Files live in public/videos: name.mp4 (720p), name-small.mp4 (480p, for phones) and name.webp (its cover).
 // url is the post or article on X that goes with the video.
 export const videos = [
   {
