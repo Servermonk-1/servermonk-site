@@ -3,6 +3,7 @@ export const projects = [
   {
     name: 'NestFinder',
     image: 'nestfinder.webp',
+    size: [1200, 666],
     text: 'Off-campus housing for Nigerian students on SIWES, the industrial training that sends them to work in cities they may not know. It was my final-year project, completed and defended.',
     points: [
       'A directory of 108 organisations in Ibadan that take SIWES students.',
@@ -18,6 +19,7 @@ export const projects = [
   {
     name: 'Neptune Privacy Learning Hub',
     image: 'neptune-hub.webp',
+    size: [1200, 849],
     text: 'One place to learn the Neptune Privacy project from zero.',
     points: [],
     proof: 'Lessons, articles, videos, a glossary, a quiz and a roadmap in one place',

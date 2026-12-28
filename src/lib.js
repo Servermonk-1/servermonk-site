@@ -2,8 +2,8 @@ const postImages = import.meta.glob('./assets/posts/*.{jpg,jpeg,png,webp}', { ea
 const projectImages = import.meta.glob('./assets/projects/*.{jpg,jpeg,png,webp}', { eager: true, import: 'default' })
 
 export const postId = (url) => url.split('/status/')[1]
-export const postImage = (url) =>
-  Object.entries(postImages).find(([path]) => path.includes(`/${postId(url)}.`))?.[1]
+export const postImage = (name) =>
+  Object.entries(postImages).find(([path]) => path.includes(`/${name}.`))?.[1]
 export const projectImage = (file) => projectImages[`./assets/projects/${file}`]
 
 export const formatDate = (date) =>

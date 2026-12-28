@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 
 // X needs a full address for the preview image. Vercel provides it when it builds.
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL
-const siteUrl = host ? `https://${host}` : ''
+const siteUrl = host ? `https://${host}` : 'http://localhost:5173'
 
 export default defineConfig({
   plugins: [

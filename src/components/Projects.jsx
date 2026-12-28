@@ -9,7 +9,7 @@ export default function Projects() {
       {(project) => (
         <article className="project" key={project.name}>
           <a className="shot" href={project.live} {...out} tabIndex={-1} aria-hidden="true">
-            <img src={projectImage(project.image)} alt="" loading="lazy" />
+            <img src={projectImage(project.image)} alt="" width={project.size[0]} height={project.size[1]} loading="lazy" />
           </a>
           <div>
             <h3>{project.name}</h3>

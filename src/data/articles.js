@@ -16,6 +16,13 @@ export const articles = [
     text: 'I tested Gloam on mainnet to see how it keeps payments private.',
   },
   {
+    title: "They Told You Crypto Was Anonymous. Here's What They Didn't Tell You.",
+    project: 'Neptune Privacy',
+    date: '2026-03-29',
+    image: 'neptune-privacy-unchained', // no link yet, so the picture is named here
+    text: "It opens with: \"You didn't get hacked. You got harvested. There's a difference, and it's worse than you think.\"",
+  },
+  {
     title: 'The Math Behind Decentralized AI: Why 10% Beats 200%',
     project: 'Crynux',
     date: '2026-07-17',

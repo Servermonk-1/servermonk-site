@@ -194,6 +194,7 @@ h3 { font-size: 1.1875rem; font-weight: 500; line-height: 1.35; letter-spacing: 
   .clips { grid-template-columns: 1fr 1fr; gap: 44px 32px; }
   .articles { grid-template-columns: 1fr 1fr; gap: 44px 32px; }
   .article:first-child { grid-column: 1 / -1; }
+  .article:last-child:nth-child(even) { grid-column: 1 / -1; }
   .article:first-child h3 { font-size: 1.5rem; }
   .steps { grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .reviews { display: block; columns: 2; column-gap: 14px; }

@@ -4,6 +4,7 @@
 //   counts any of { replies, reposts, likes, views }, copied from the real post.
 // picture: false means the post has no picture.
 // Picture: drop it in src/assets/posts named after the number in the link, e.g. 2133607259221512648.jpg
+// size: the picture's width / height, so the page doesn't jump while it loads.
 // hidden: true keeps a post here without showing it.
 export const posts = [
   {
@@ -18,6 +19,7 @@ export const posts = [
     url: 'https://x.com/servermonk15/status/2136142060532949490',
     // The opening of a longer post
     text: "➤ I READ TOMORROW'S NEWSPAPER\n\nNewspapers have one embarrassing habit. They show up after everything has happened. \"Team Wins Final.\" Thank you, we heard the neighbours screaming.\n\nI wanted the other paper. The one printed a little too early.\n\nThe closest I've found? YeNo. Headlines that haven't happened yet, each wearing a price tag.",
+    size: '680 / 680',
     alt: "A mock newspaper called Tomorrow's Times, with YeNo market prices as headlines",
   },
   {
@@ -30,6 +32,7 @@ export const posts = [
     date: '2026-12-24',
     url: 'https://x.com/servermonk15/status/2135969682909761891',
     text: "Did you know you can turn your own argument into a market on @YeNoMarkets ?\n\nYour question. Yes or No. Let the crowd put a price on it.\n\nHere's how. Go:",
+    size: '1100 / 619',
     alt: 'I knew it! Oh really? Then show me the receipt. A YeNo graphic with yes and no prices',
   },
   {
