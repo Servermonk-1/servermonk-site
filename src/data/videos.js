@@ -1,11 +1,16 @@
 // Best first. Files live in public/videos: name.mp4 (720p), name-small.mp4 (480p, for phones) and name.webp (its cover).
-// url is the post or article on X that goes with the video.
+// url is the post or article on X that goes with the video. Leave it out if there is none.
 export const videos = [
   {
-    file: 'tomorrows-times',
-    title: "Tomorrow's Times",
-    text: 'A newspaper of things that have not happened yet, made for YeNo, a prediction market.',
-    url: 'https://x.com/servermonk15/status/2136142060532949490',
+    file: 'crynux-recap',
+    title: 'Crynux in 2026',
+    text: 'A year of launches from a network that runs AI on shared computers, in 57 seconds.',
+    url: 'https://x.com/servermonk15/status/2136331484516561293',
+  },
+  {
+    file: 'crynux-explainer',
+    title: "Your AI agent doesn't need Big Tech's GPUs",
+    text: 'How Crynux runs AI on ordinary home computers, and how it checks that the work is honest.',
   },
   {
     file: 'gloam',
@@ -18,11 +23,5 @@ export const videos = [
     title: 'What is your conviction worth?',
     text: 'YeNo explained step by step, from adding money to taking a side.',
     url: 'https://x.com/servermonk15/status/2135969682909761891',
-  },
-  {
-    file: 'crynux-recap',
-    title: 'Crynux in 2026',
-    text: 'A year of launches from a network that runs AI on shared computers, in 57 seconds.',
-    url: 'https://x.com/servermonk15/status/2136331484516561293',
   },
 ]

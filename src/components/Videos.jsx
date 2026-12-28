@@ -67,7 +67,7 @@ function Clip({ file, title, text, url }) {
       </div>
       <h3>{title}</h3>
       <p>{text}</p>
-      <p className="go"><a href={url} {...out}>See it on X</a></p>
+      {url && <p className="go"><a href={url} {...out}>See it on X</a></p>}
     </article>
   )
 }
