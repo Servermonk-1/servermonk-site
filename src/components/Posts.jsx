@@ -6,6 +6,10 @@ import Picture from './Picture.jsx'
 
 const COUNTS = ['views', 'likes', 'reposts', 'replies']
 
+// Mentions are blue, the way X shows them
+const withMentions = (text) =>
+  text.split(/(@\w+)/).map((part, i) => (i % 2 ? <span className="mention" key={i}>{part}</span> : part))
+
 export default function Posts() {
   return (
     <List items={posts.filter((post) => !post.hidden)} limit={8} noun="posts" className="posts">
@@ -15,7 +19,7 @@ export default function Posts() {
             <img src={avatar} alt="" width="44" height="44" loading="lazy" />
             <p><b>bio_the_great</b><span>@servermonk15, {formatDate(post.date)}</span></p>
           </header>
-          <p className={post.text ? 'post-text' : 'post-about'}>{post.text ?? post.about}</p>
+          <p className={post.text ? 'post-text' : 'post-about'}>{withMentions(post.text ?? post.about)}</p>
           {post.picture !== false && <Picture url={post.url} alt={post.alt ?? ''} video={post.video} />}
           <footer>
             {COUNTS.filter((key) => post.counts?.[key]).map((key) => (

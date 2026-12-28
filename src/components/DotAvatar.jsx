@@ -1,38 +1,43 @@
 import { useEffect, useRef } from 'react'
 import map from '../assets/dots.png'
 
-// The X avatar drawn as a field of dots. They gather when the page opens,
+// The X avatar drawn as a field of dots, in its own colours. They gather when the page opens,
 // drift slightly, and step aside for the cursor. The graphics chip does the
 // work, so it stays smooth on cheap phones.
 const VERTEX = `
-attribute vec3 dot; // column, row, brightness
+attribute vec2 dot; // column, row
+attribute vec3 colour;
 attribute vec3 from; // starting offset, delay
 uniform vec2 grid;
 uniform vec3 pointer; // column, row, strength
 uniform float time, cell, motion;
 varying float alpha;
+varying vec3 paint;
 void main() {
   float t = clamp((time - from.z) / 1.1, 0.0, 1.0);
-  vec2 spot = dot.xy + 0.5 + from.xy * pow(1.0 - t, 4.0);
-  vec2 away = dot.xy - pointer.xy;
+  vec2 spot = dot + 0.5 + from.xy * pow(1.0 - t, 4.0);
+  vec2 away = dot - pointer.xy;
   float gap = length(away) + 0.001;
   spot += away / gap * max(0.0, 1.0 - gap / 11.0) * 7.0 * pointer.z;
   spot.y += sin(time * 1.1 + dot.x * 0.16 + dot.y * 0.1) * 0.16 * motion;
   float sweep = fract(time / 5.2) * (grid.x + grid.y + 80.0) - 40.0;
-  float glow = max(0.0, 1.0 - abs(dot.x + dot.y - sweep) / 9.0) * 0.22 * motion;
+  float glow = max(0.0, 1.0 - abs(dot.x + dot.y - sweep) / 9.0) * 0.3 * motion;
+  float light = max(colour.r, max(colour.g, colour.b));
   gl_Position = vec4(spot.x / grid.x * 2.0 - 1.0, 1.0 - spot.y / grid.y * 2.0, 0.0, 1.0);
-  gl_PointSize = cell * (0.18 + min(1.0, dot.z + glow) * 0.8) + 1.0;
-  alpha = t * min(1.0, 0.3 + dot.z * 0.75 + glow);
+  gl_PointSize = cell * (0.56 + min(1.0, light + glow) * 0.46) + 1.0;
+  paint = min(vec3(1.0), colour * 1.18 + glow * 0.5);
+  alpha = t;
 }`
 const FRAGMENT = `
 #extension GL_OES_standard_derivatives : enable
 precision mediump float;
 varying float alpha;
+varying vec3 paint;
 void main() {
   float r = length(gl_PointCoord - 0.5);
   float edge = fwidth(r);
   float shade = alpha * (1.0 - smoothstep(0.5 - edge, 0.5, r));
-  gl_FragColor = vec4(shade);
+  gl_FragColor = vec4(paint * shade, shade);
 }`
 
 function readDots(image) {
@@ -45,11 +50,11 @@ function readDots(image) {
   const values = []
   for (let y = 0; y < off.height; y++) {
     for (let x = 0; x < off.width; x++) {
-      const light = data[(y * off.width + x) * 4] / 255
-      if (light < 0.07) continue
+      const [red, green, blue, solid] = data.subarray((y * off.width + x) * 4)
+      if (solid < 128) continue
       const angle = Math.random() * Math.PI * 2
       const far = 14 + Math.random() * 50
-      values.push(x, y, light, Math.cos(angle) * far, Math.sin(angle) * far, Math.random() * 0.5 + (y / off.height) * 0.5)
+      values.push(x, y, red / 255, green / 255, blue / 255, Math.cos(angle) * far, Math.sin(angle) * far, Math.random() * 0.5 + (y / off.height) * 0.5)
     }
   }
   return new Float32Array(values)
@@ -88,14 +93,14 @@ export default function DotAvatar() {
     image.onload = () => {
       if (stopped) return
       const dots = readDots(image)
-      count = dots.length / 6
+      count = dots.length / 8
       gl.useProgram(program)
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
       gl.bufferData(gl.ARRAY_BUFFER, dots, gl.STATIC_DRAW)
-      for (const [name, offset] of [['dot', 0], ['from', 12]]) {
+      for (const [name, size, offset] of [['dot', 2, 0], ['colour', 3, 8], ['from', 3, 20]]) {
         const spot = gl.getAttribLocation(program, name)
         gl.enableVertexAttribArray(spot)
-        gl.vertexAttribPointer(spot, 3, gl.FLOAT, false, 24, offset)
+        gl.vertexAttribPointer(spot, size, gl.FLOAT, false, 32, offset)
       }
       gl.uniform2f(uniform('grid'), image.width, image.height)
       gl.uniform1f(uniform('motion'), still ? 0 : 1)
@@ -111,8 +116,12 @@ export default function DotAvatar() {
       const ratio = Math.min(devicePixelRatio || 1, 2)
       canvas.width = Math.round(canvas.clientWidth * ratio)
       canvas.height = Math.round((canvas.width * image.height) / image.width)
-      gl.viewport(0, 0, canvas.width, canvas.height)
-      gl.uniform1f(at.cell, canvas.width / image.width)
+      // Whole-pixel cells keep the dots even, with no stripes
+      const cell = Math.max(1, Math.floor(canvas.width / image.width))
+      const wide = cell * image.width
+      const tall = cell * image.height
+      gl.viewport((canvas.width - wide) >> 1, (canvas.height - tall) >> 1, wide, tall)
+      gl.uniform1f(at.cell, cell)
       draw(performance.now())
     }
 
@@ -156,5 +165,5 @@ export default function DotAvatar() {
     }
   }, [])
 
-  return <canvas ref={ref} className="dots" width="432" height="448" role="img" aria-label="Servermonk's avatar, drawn in moving dots" />
+  return <canvas ref={ref} className="dots" width="416" height="416" role="img" aria-label="Servermonk's avatar, drawn in moving dots" />
 }

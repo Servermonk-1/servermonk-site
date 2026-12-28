@@ -1,5 +1,6 @@
 import { projects } from '../data/projects.js'
 import { out, projectImage } from '../lib.js'
+import { Tools } from './Icon.jsx'
 import List from './List.jsx'
 
 export default function Projects() {
@@ -15,7 +16,7 @@ export default function Projects() {
             <p>{project.text}</p>
             {project.points.length > 0 && <ul>{project.points.map((point) => <li key={point}>{point}</li>)}</ul>}
             <p className="proof">{project.proof}</p>
-            <p className="tools">{project.tools.join(', ')}</p>
+            <Tools items={project.tools} />
             <p className="go">
               <a href={project.live} {...out}>Open {project.name}</a>
               <a href={project.code} {...out}>See the code</a>

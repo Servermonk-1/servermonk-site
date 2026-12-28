@@ -20,5 +20,5 @@ export const facts = [
   { value: '194.5K', label: 'views on my biggest post' },
   { value: '2', label: 'live projects' },
   { value: '284', label: 'tests passing in NestFinder' },
-  { value: '4.45', label: 'GPA in Software Engineering' },
+  { value: '4.45', label: 'GPA out of 5.0, Software Engineering' },
 ]

@@ -2,6 +2,7 @@ import face from '../assets/avatar.webp'
 import { profile, facts } from '../data/profile.js'
 import { out } from '../lib.js'
 import DotAvatar from './DotAvatar.jsx'
+import Icon from './Icon.jsx'
 
 export default function Intro() {
   const { contact } = profile
@@ -18,14 +19,14 @@ export default function Intro() {
         <p className="role">{profile.role}</p>
         <p className="line">{profile.line}</p>
         <div className="actions">
-          <a className="btn btn-main" href={contact.x} {...out}>DM me on X</a>
+          <a className="btn btn-main" href={contact.x} {...out}><Icon name="X" />DM me on X</a>
           <a className="btn" href={profile.resume} download>Download resume</a>
         </div>
         <nav className="links" aria-label="Contact">
-          <a href={contact.whatsapp} {...out}>WhatsApp</a>
-          <a href={contact.telegram} {...out}>Telegram</a>
-          <a href={contact.email}>Email</a>
-          <a href={contact.github} {...out}>GitHub</a>
+          <a href={contact.whatsapp} {...out}><Icon name="WhatsApp" />WhatsApp</a>
+          <a href={contact.telegram} {...out}><Icon name="Telegram" />Telegram</a>
+          <a href={contact.email}><Icon name="Email" />Email</a>
+          <a href={contact.github} {...out}><Icon name="GitHub" />GitHub</a>
         </nav>
       </div>
 
