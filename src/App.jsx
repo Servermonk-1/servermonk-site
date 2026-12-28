@@ -1,6 +1,5 @@
 import Intro from './components/Intro.jsx'
 import Rail from './components/Rail.jsx'
-import Bubble from './components/Bubble.jsx'
 import Projects from './components/Projects.jsx'
 import Articles from './components/Articles.jsx'
 import Posts from './components/Posts.jsx'
@@ -12,10 +11,10 @@ import { trades } from './data/trades.js'
 
 const sections = [
   { id: 'build', name: 'Build', title: 'Things I built', Body: Projects },
-  { id: 'write', name: 'Write', title: 'Articles I wrote', Body: Articles, bubble: 'articles' },
+  { id: 'write', name: 'Write', title: 'Articles I wrote', Body: Articles },
   { id: 'signal', name: 'Signal', title: 'Posts from my X', Body: Posts },
   trades.length > 0 && { id: 'trade', name: 'Trade', title: 'Trades I took', Body: Trades },
-  { id: 'experience', name: 'Experience', title: 'Experience and education', Body: Experience, bubble: 'experience' },
+  { id: 'experience', name: 'Experience', title: 'Experience and education', Body: Experience },
   { id: 'skills', name: 'Skills', title: 'Skills', Body: Skills },
   { id: 'contact', name: 'Contact', title: "Let's work", Body: Contact },
 ].filter(Boolean)
@@ -28,11 +27,10 @@ export default function App() {
       <div className="page">
         <Rail sections={sections} />
         <main>
-          {sections.map(({ id, title, Body, bubble }) => (
+          {sections.map(({ id, title, Body }) => (
             <section key={id} id={id} aria-labelledby={`${id}-title`}>
               <h2 id={`${id}-title`}>{title}</h2>
               <Body />
-              {bubble && <Bubble place={bubble} />}
             </section>
           ))}
         </main>

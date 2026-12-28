@@ -8,7 +8,7 @@ const COUNTS = ['views', 'likes', 'reposts', 'replies']
 
 export default function Posts() {
   return (
-    <List items={posts} limit={8} noun="posts" className="posts">
+    <List items={posts.filter((post) => !post.hidden)} limit={8} noun="posts" className="posts">
       {(post) => (
         <article className="post" key={post.url}>
           <header>

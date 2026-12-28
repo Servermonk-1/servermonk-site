@@ -29,7 +29,7 @@ export default function Rail({ sections }) {
     <aside className="rail">
       <a className="rail-me" href="#top">
         <img src={avatar} alt="" width="56" height="56" />
-        <span><b>Bello Idris Olamide</b><small>{profile.handle}</small></span>
+        <span><b>{profile.handle}</b><small>{profile.name}</small></span>
       </a>
       <nav aria-label="Sections" ref={nav}>
         {sections.map(({ id, name }) => (

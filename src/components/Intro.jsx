@@ -1,31 +1,22 @@
 import face from '../assets/avatar.webp'
 import { profile, facts } from '../data/profile.js'
-import { articles } from '../data/articles.js'
-import { posts } from '../data/posts.js'
-import { out, postImage } from '../lib.js'
-import Bubble from './Bubble.jsx'
+import { out } from '../lib.js'
+import DotAvatar from './DotAvatar.jsx'
 
 export default function Intro() {
   const { contact } = profile
-  const winner = articles.find((article) => article.win)
-  const graphic = posts.find((post) => post.showInIntro)
-
   return (
     <header className="intro" id="top">
       <div className="me">
-        <img src={face} alt="Bello Idris Olamide" width="60" height="60" />
+        <img src={face} alt="" width="44" height="44" />
         <p className="status"><span aria-hidden="true" />{profile.status}</p>
       </div>
 
       <div className="identity">
-        <h1>
-          {profile.name.map((part) => <span key={part}>{part} </span>)}
-        </h1>
-        <p className="role">
-          <a href={contact.x} {...out}>{profile.handle}</a> {profile.role}
-        </p>
+        <h1>{profile.handle}</h1>
+        <p className="name">{profile.name}</p>
+        <p className="role">{profile.role}</p>
         <p className="line">{profile.line}</p>
-
         <div className="actions">
           <a className="btn btn-main" href={contact.x} {...out}>DM me on X</a>
           <a className="btn" href={profile.resume} download>Download resume</a>
@@ -38,26 +29,12 @@ export default function Intro() {
         </nav>
       </div>
 
-      <div className="work">
-        <a className="work-graphic" href={graphic.url} {...out}>
-          <img src={postImage(graphic.url)} alt={graphic.alt} width="680" height="680" />
-        </a>
-        <a className="work-winner" href={winner.url} {...out}>
-          <img src={postImage(winner.url)} alt={winner.title} width="1200" height="480" fetchPriority="high" />
-          <span>{winner.win}</span>
-        </a>
-        <Bubble place="intro" />
-      </div>
+      <DotAvatar />
 
       <ul className="facts">
-        {facts.map((fact) => {
-          const body = <><strong>{fact.value}</strong> <span>{fact.label}</span></>
-          return (
-            <li key={fact.label} className={fact.win ? 'win' : undefined}>
-              {fact.href ? <a href={fact.href} {...out}>{body}</a> : body}
-            </li>
-          )
-        })}
+        {facts.map((fact) => (
+          <li key={fact.label}><strong>{fact.value}</strong> <span>{fact.label}</span></li>
+        ))}
       </ul>
     </header>
   )

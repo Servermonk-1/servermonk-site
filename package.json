@@ -10,7 +10,7 @@
     "resume": "node scripts/resume.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "^6.0.1",
+    "@fontsource-variable/instrument-sans": "^6.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
