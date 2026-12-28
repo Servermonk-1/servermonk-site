@@ -30,6 +30,7 @@ export const posts = [
     url: 'https://x.com/servermonk15/status/2136142060532949490',
     // The opening of a longer post
     text: "➤ I READ TOMORROW'S NEWSPAPER\n\nNewspapers have one embarrassing habit. They show up after everything has happened. \"Team Wins Final.\" Thank you, we heard the neighbours screaming.\n\nI wanted the other paper. The one printed a little too early.\n\nThe closest I've found? YeNo. Headlines that haven't happened yet, each wearing a price tag.",
+    showInIntro: true,
     alt: "A mock newspaper called Tomorrow's Times, with YeNo market prices as headlines",
   },
   {

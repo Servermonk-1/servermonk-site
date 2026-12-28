@@ -1,25 +1,20 @@
-import portrait from '../assets/portrait.webp'
-import portraitSmall from '../assets/portrait-720.webp'
+import face from '../assets/avatar.webp'
 import { profile, facts } from '../data/profile.js'
-import { out } from '../lib.js'
+import { articles } from '../data/articles.js'
+import { posts } from '../data/posts.js'
+import { out, postImage } from '../lib.js'
 import Bubble from './Bubble.jsx'
 
 export default function Intro() {
   const { contact } = profile
+  const winner = articles.find((article) => article.win)
+  const graphic = posts.find((post) => post.showInIntro)
 
   return (
     <header className="intro" id="top">
-      <p className="status"><span aria-hidden="true" />{profile.status}</p>
-
-      <div className="portrait">
-        <img
-          src={portrait}
-          srcSet={`${portraitSmall} 720w, ${portrait} 1024w`}
-          sizes="(min-width: 700px) 60vw, 122vw"
-          width="1024" height="1280"
-          alt="Bello Idris Olamide in a navy suit and blue tie, sitting in a wooden armchair"
-          fetchPriority="high"
-        />
+      <div className="me">
+        <img src={face} alt="Bello Idris Olamide" width="60" height="60" />
+        <p className="status"><span aria-hidden="true" />{profile.status}</p>
       </div>
 
       <div className="identity">
@@ -43,7 +38,16 @@ export default function Intro() {
         </nav>
       </div>
 
-      <Bubble place="intro" />
+      <div className="work">
+        <a className="work-graphic" href={graphic.url} {...out}>
+          <img src={postImage(graphic.url)} alt={graphic.alt} width="680" height="680" />
+        </a>
+        <a className="work-winner" href={winner.url} {...out}>
+          <img src={postImage(winner.url)} alt={winner.title} width="1200" height="480" fetchPriority="high" />
+          <span>{winner.win}</span>
+        </a>
+        <Bubble place="intro" />
+      </div>
 
       <ul className="facts">
         {facts.map((fact) => {
