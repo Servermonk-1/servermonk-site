@@ -1,6 +1,6 @@
 export const work = [
   { role: 'Content creator', place: 'Crynux', dates: 'Mar 2026 to now',
-    text: 'A network for running AI on shared computers. Articles, explainer videos, graphics and hands-on product tests. My articles are commissioned for their main account.' },
+    text: 'A network for running AI on shared computers. Articles, technical documents, explainer videos, graphics and hands-on product tests. My articles are commissioned for their main account.' },
   { role: 'Contributor', place: 'Neptune Privacy', dates: 'Mar 2026 to now',
     text: 'A privacy blockchain. Articles, infographics, animation scripts and a 10-week content calendar.' },
   { role: 'Content creator', place: 'Bless Network', dates: 'May to Aug 2025' },

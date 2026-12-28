@@ -7,6 +7,7 @@ import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { profile } from '../src/data/profile.js'
 import { projects } from '../src/data/projects.js'
+import { documents } from '../src/data/documents.js'
 import { articles } from '../src/data/articles.js'
 import { campus, education, work } from '../src/data/experience.js'
 import { skills } from '../src/data/skills.js'
@@ -29,7 +30,7 @@ h3 { font-size: 9.8pt; margin: 0 } h3 span { font-weight: 400 } p { margin: 0 0 
 <p>${esc(profile.line)} ${esc(profile.contests)}</p>
 <h2>Work</h2>${work.map(job).join('')}
 <h2>Projects</h2>${projects.map((p) => `<div class="row"><h3>${esc(p.name)}</h3><span>${link(p.live)}</span></div><p>${esc(p.text)} ${p.points[0] ? `${esc(p.points[0])} ` : ''}${esc(p.proof)}. Built with ${esc(p.tools.join(', '))}.</p>`).join('')}
-<h2>Selected articles</h2>${articles.slice(0, 4).map((a) => `<p>${link(a.url, a.title)} (${a.project})</p>`).join('')}
+<h2>Selected writing</h2>${documents.map((d) => `<p>${link(`https://server-monk.vercel.app${d.file}`, d.title)} (technical document, ${d.meta})</p>`).join('')}${articles.slice(0, 4).map((a) => `<p>${link(a.url, a.title)} (${a.project})</p>`).join('')}
 <h2>Education</h2>${job({ role: education.course, place: education.school, dates: education.dates, text: education.result })}
 <h2>Campus roles</h2>${campus.map(job).join('')}
 <h2>Skills</h2>${skills.map((s) => `<p><b>${s.name}:</b> ${esc(s.items.join(', '))}</p>`).join('')}

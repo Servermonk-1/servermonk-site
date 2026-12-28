@@ -2,7 +2,7 @@ import Intro from './components/Intro.jsx'
 import Rail from './components/Rail.jsx'
 import Videos from './components/Videos.jsx'
 import Projects from './components/Projects.jsx'
-import Articles from './components/Articles.jsx'
+import Writing from './components/Writing.jsx'
 import Posts from './components/Posts.jsx'
 import Offers from './components/Offers.jsx'
 import Experience from './components/Experience.jsx'
@@ -14,7 +14,7 @@ import { trades } from './data/trades.js'
 const sections = [
   { id: 'watch', name: 'Watch', title: 'Videos I made', Body: Videos },
   { id: 'build', name: 'Build', title: 'Things I built', Body: Projects },
-  { id: 'write', name: 'Write', title: 'Articles I wrote', Body: Articles },
+  { id: 'write', name: 'Write', title: 'What I write', Body: Writing },
   { id: 'signal', name: 'Signal', title: 'Posts from my X', Body: Posts },
   { id: 'offers', name: 'Offers', title: 'Work with me', Body: Offers },
   trades.length > 0 && { id: 'trade', name: 'Trade', title: 'Trades I took', Body: Trades },
