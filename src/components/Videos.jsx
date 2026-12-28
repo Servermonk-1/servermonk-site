@@ -12,11 +12,11 @@ function Clip({ file, title, text, url }) {
     const video = ref.current
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData
     const watcher = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) {
+      if (entry.intersectionRatio < 0.15) {
         video.pause()
         video.muted = true
-      } else if (!calm) video.play().catch(() => {})
-    }, { threshold: 0.5 })
+      } else if (entry.intersectionRatio >= 0.5 && !calm) video.play().catch(() => {})
+    }, { threshold: [0, 0.15, 0.5] })
     watcher.observe(video)
     return () => watcher.disconnect()
   }, [])
