@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import avatar from '../assets/avatar.webp'
 import { profile } from '../data/profile.js'
 import { out } from '../lib.js'
+import ThemeButton from './ThemeButton.jsx'
 
 export default function Rail({ sections }) {
   const [active, setActive] = useState(null)
@@ -36,6 +37,7 @@ export default function Rail({ sections }) {
           <a key={id} href={`#${id}`} aria-current={active === id ? 'true' : undefined}>{name}</a>
         ))}
       </nav>
+      <ThemeButton />
       <div className="rail-actions">
         <a className="btn btn-main" href={profile.contact.x} {...out}>DM me</a>
         <a className="btn" href={profile.resume} download>Resume</a>

@@ -3,6 +3,7 @@ import { profile, facts } from '../data/profile.js'
 import { out } from '../lib.js'
 import DotAvatar from './DotAvatar.jsx'
 import Icon from './Icon.jsx'
+import ThemeButton from './ThemeButton.jsx'
 
 export default function Intro() {
   const { contact } = profile
@@ -11,6 +12,7 @@ export default function Intro() {
       <div className="me">
         <img src={face} alt="" width="44" height="44" />
         <p className="status"><span aria-hidden="true" />{profile.status}</p>
+        <ThemeButton />
       </div>
 
       <div className="identity">
